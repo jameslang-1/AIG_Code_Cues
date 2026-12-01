@@ -1,7 +1,5 @@
 # AIGCodeCues
 
-# AIG_Code_Cues
-
 Do surface properties of AI-generated code tell you whether it's correct?
 
 This repo holds the data and scripts for a CPSC-8710 research project. It looks at
