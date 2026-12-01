@@ -120,6 +120,4 @@ EvalPlus's "base + extra" pass@1.
 
 ## AI use
 
-AI assistance was used for ideation, study design guidance, technical setup and editing
-of project notes. All scripts and the paper were written by me. See the AI Use Statement
-in the paper for details.
+AI (Claude Opus 5.5) was used to produce recommendations for each level of model used in analysis, debugging of analysis scripts, and to confirm the completeness of this README and notes.md. I wrote all scripts and ran and interpreted all analyses. See the AI Use Statement in the paper.
