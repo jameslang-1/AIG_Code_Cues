@@ -1,44 +1,3 @@
-"""Script 4: rq1_compare.py
-
-RQ1: do surface cues differ between correct and incorrect solutions?
-For each model and cue: Mann-Whitney U test, Cliff's delta, Holm correction,
-then a within-problem check so problem difficulty can't explain the result.
-
-Run from the repo root with the venv active:
-    python scripts/rq1_compare.py
-
-Reads:  data/processed/samples.csv, cues_static.csv, cues_lint.csv
-Writes: data/processed/rq1_results.csv             (per model, datasets pooled)
-        data/processed/rq1_results_by_dataset.csv  (per model x dataset, secondary)
-
-Method
-  Main comparison, per model and cue:
-    * correct vs incorrect samples, NaN values of that cue dropped
-    * scipy.stats.mannwhitneyu(x_correct, x_incorrect, alternative="two-sided")
-    * Cliff's delta = 2U / (n_correct * n_incorrect) - 1, where U is for the
-      FIRST sample (correct). Positive delta = cue is higher in correct code.
-    * magnitude: |d| < 0.147 negligible, < 0.33 small, < 0.474 medium, else
-      large (Romano et al., 2006; check and cite the original yourself)
-    * Holm correction across the cues tested, once per model
-      (once per model x dataset in the secondary table)
-  Within-problem check (robustness):
-    * keep problems where the model got 1-4 of 5 samples right
-    * per problem: mean cue over correct samples - mean over incorrect samples
-    * scipy.stats.wilcoxon(diffs) tests whether those differences centre on 0
-      (zero differences are dropped, the scipy default)
-    * if a cue's difference survives this, it isn't just "hard problems
-      produce longer code and more failures"
-
-Decisions (record these in notes.md)
-  * Duplicates are kept (genuine model output at temperature 0.8).
-  * The 2 samples that don't parse are dropped before analysis.
-  * Cues that take a single value for a model are reported as constant and
-    not tested (and are left out of that model's Holm correction).
-  * docstring_copied only exists for HumanEval, so its "pooled" row is
-    HumanEval only.
-  * entry_found is not a cue: every sample with entry_found = 0 is incorrect.
-"""
-
 from __future__ import annotations
 
 import math
@@ -92,11 +51,11 @@ def magnitude(d: float) -> str:
     if math.isnan(d):
         return ""
     a = abs(d)
-    if a < 0.147:
+    if a < 0.15:
         return "negligible"
     if a < 0.33:
         return "small"
-    if a < 0.474:
+    if a < 0.47:
         return "medium"
     return "large"
 
@@ -194,10 +153,10 @@ def load() -> pd.DataFrame:
 
 def print_summary(res: pd.DataFrame, title: str) -> None:
     print(f"\n=== {title} ===")
-    print("Cues with p_holm < 0.05 and at least a small effect (|delta| >= 0.147);")
+    print("Cues with p_holm < 0.05 and at least a small effect (|delta| >= 0.15);")
     print("'within' = within-problem Wilcoxon, Holm-adjusted, and whether its sign agrees.\n")
     for (model, dataset), r in res.groupby(["model", "dataset"], sort=True):
-        hits = r[(r["p_holm"] < ALPHA) & (r["cliffs_delta"].abs() >= 0.147)]
+        hits = r[(r["p_holm"] < ALPHA) & (r["cliffs_delta"].abs() >= 0.15)]
         n_mixed = int(r["n_mixed_problems"].iloc[0])
         print(f"{model} [{dataset}]  mixed problems: {n_mixed}")
         if hits.empty:
