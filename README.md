@@ -120,4 +120,4 @@ EvalPlus's "base + extra" pass@1.
 
 ## AI use
 
-AI (Claude Opus 5.5) was used to produce recommendations for each level of model used in analysis, debugging of analysis scripts, and to confirm the completeness of this README and notes.md. I wrote all scripts and ran and interpreted all analyses. See the AI Use Statement in the paper.
+On this assignment I used Grammarly+, which is an AI-powered writing assistant for help with vocabulary, sentence structure, and to make sure that I didn't have any unmarked citations. I also used Claude Opus 5.5 to fit my plaintext document into the proper LaTeX format (section labels, bold, italic, font size, etc.) after I had written the paper. Claude Opus 5.5 was also used for connecting to models, evaluating, and debugging my output analysis scripts to make sure they were syntactically correct and achieved their intended purpose.
